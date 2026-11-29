@@ -1,3 +1,9 @@
+# Environment files
+.env
+.env.*
+src/.env
+src/.env.*
+
 # Logs
 logs
 *.log

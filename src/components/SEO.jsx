@@ -11,9 +11,9 @@ const SITE = {
   phone: '+918810743304',
   location: 'Lucknow, Sitapur, Biswan, Uttar Pradesh, India',
   defaultDescription:
-    'Mohd Faizan is a software developer and full stack developer connected with Integral University. Explore MERN, React, Python and AI/ML projects from Lucknow, Sitapur and Biswan.',
+    'Mohd Faizan (Faizan Developer) — CEO of Recursor Technology (recursor.in) and Founder of ByteSoft (bytesoft.in). Software Developer, Full Stack MERN & AI/ML Engineer from Integral University, Lucknow.',
   defaultKeywords:
-    'Mohd Faizan, Mohd Faizan Portfolio, Mohd Faizan Developer, MohdFaizan07, Faizan07, mrfaizan07, faizan061, mrfaizan123, mohd faizan dev, Software Developer Mohd Faizan, Integral University Developer, Integral University Software Developer, Sitapur Software Developer, Biswan Software Developer, Full Stack Developer, MERN Stack Developer, React Developer, Python Developer, AI ML Developer, ByteSoft, Mohd Faizan Integral University, Faizan Integral University, faizan portfolio, faizan061 developer, faizan developer, MohdFaizan061, mrfaizan061 portfolio, mrfaizan061',
+    'Mohd Faizan, Faizan Developer, Mohd Faizan Developer, Mohd Faizan Portfolio, Mohd Faizan CEO Recursor Technology, CEO of Recursor Technology, CEO of ByteSoft, Recursor Technology, recursor.in, ByteSoft, bytesoft.in, Mohd Faizan GitHub, Mohd Faizan LinkedIn, MohdFaizan07, Faizan07, mrfaizan07, faizan061, mrfaizan123, mohd faizan dev, Software Developer Mohd Faizan, Integral University Developer, Sitapur Software Developer, Biswan Software Developer, Full Stack Developer, MERN Stack Developer, React Developer, Python Developer, AI ML Developer, Mohd Faizan Integral University, faizan portfolio, faizan061 developer, MohdFaizan061, mrfaizan061',
 }
 
 const normalizePath = (path) => {
@@ -70,10 +70,14 @@ const SEO = ({
       'Integral University Developer',
       'Sitapur Software Developer',
       'Biswan Software Developer',
+      'CEO of Recursor Technology',
+      'CEO of ByteSoft',
+      'Mohd Faizan Recursor Technology',
+      'Mohd Faizan ByteSoft',
     ],
     url: SITE.url,
     image: image,
-    jobTitle: 'Software Developer and Full Stack Developer',
+    jobTitle: 'CEO of Recursor Technology | Software Developer and Full Stack Developer',
     description: SITE.defaultDescription,
     email: SITE.email,
     telephone: SITE.phone,
@@ -117,9 +121,21 @@ const SEO = ({
     ],
     worksFor: {
       '@type': 'Organization',
-      name: 'ByteSoft',
-      url: 'https://mohd-faizan-phpq.onrender.com',
+      name: 'Recursor Technology',
+      url: 'https://recursor.in',
     },
+    affiliation: [
+      {
+        '@type': 'Organization',
+        name: 'Recursor Technology',
+        url: 'https://recursor.in',
+      },
+      {
+        '@type': 'Organization',
+        name: 'ByteSoft',
+        url: 'https://bytesoft.in',
+      },
+    ],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Integral University',
@@ -154,6 +170,8 @@ const SEO = ({
     sameAs: [
       'https://github.com/mrfaizan07',
       'https://www.linkedin.com/in/mohd-faizan-05a435309/',
+      'https://recursor.in',
+      'https://bytesoft.in',
     ],
     nationality: {
       '@type': 'Country',
@@ -227,16 +245,25 @@ const SEO = ({
   }
 
   // ============================================================
-  // 4. ORGANIZATION SCHEMA (ByteSoft)
+  // 4. ORGANIZATION SCHEMAS (Recursor Technology & ByteSoft)
   // ============================================================
-  const organizationSchema = {
+  const recursorSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'ByteSoft',
-    url: SITE.url,
+    name: 'Recursor Technology',
+    url: 'https://recursor.in',
+    description:
+      'Recursor Technology is a software engineering, full-stack web, and AI/ML solutions company led by CEO Mohd Faizan (transitioned from ByteSoft).',
     founder: {
       '@type': 'Person',
       name: SITE.owner,
+      url: SITE.url,
+    },
+    employee: {
+      '@type': 'Person',
+      name: SITE.owner,
+      jobTitle: 'Chief Executive Officer (CEO)',
+      url: SITE.url,
     },
     email: SITE.email,
     telephone: SITE.phone,
@@ -247,8 +274,72 @@ const SEO = ({
       addressCountry: 'India',
     },
     sameAs: [
+      'https://recursor.in',
+      'https://bytesoft.in',
       'https://github.com/mrfaizan07',
       'https://www.linkedin.com/in/mohd-faizan-05a435309/',
+    ],
+  }
+
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'ByteSoft',
+    url: 'https://bytesoft.in',
+    description:
+      'ByteSoft is a software development venture founded by Mohd Faizan before transitioning to Recursor Technology (recursor.in).',
+    founder: {
+      '@type': 'Person',
+      name: SITE.owner,
+      url: SITE.url,
+    },
+    email: SITE.email,
+    telephone: SITE.phone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lucknow',
+      addressRegion: 'Uttar Pradesh',
+      addressCountry: 'India',
+    },
+    sameAs: [
+      'https://bytesoft.in',
+      'https://recursor.in',
+      'https://github.com/mrfaizan07',
+      'https://www.linkedin.com/in/mohd-faizan-05a435309/',
+    ],
+  }
+
+  // ============================================================
+  // 4B. FAQ SCHEMA (Rich Search Results for Name, CEO & Links)
+  // ============================================================
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Who is Mohd Faizan (Faizan Developer)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mohd Faizan is a Software Developer, Full Stack MERN Developer, AI/ML Engineer, and CEO of Recursor Technology (recursor.in), previously Founder of ByteSoft (bytesoft.in). He completed his BCA in 2026 with a 9.4 CGPA and is pursuing his MCA 1st Year at Integral University, Lucknow.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Who is the CEO of Recursor Technology and ByteSoft?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mohd Faizan is the CEO of Recursor Technology (recursor.in) and previously founded ByteSoft (bytesoft.in) before transitioning to Recursor Technology.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: "Where are Mohd Faizan's GitHub and LinkedIn profiles?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'You can find Mohd Faizan on GitHub at https://github.com/mrfaizan07 and on LinkedIn at https://www.linkedin.com/in/mohd-faizan-05a435309/.',
+        },
+      },
     ],
   }
 
@@ -328,7 +419,9 @@ const SEO = ({
     personSchema,
     websiteSchema,
     breadcrumbSchema,
+    recursorSchema,
     organizationSchema,
+    faqSchema,
     profilePageSchema,
     ...(articleSchema ? [articleSchema] : []),
     ...schema,

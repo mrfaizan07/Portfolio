@@ -1,30 +1,30 @@
 [
   {
-    "keywords": ["who are you", "about you", "name", "introduce"],
-    "answer": "Hi! I'm Mohd Faizan, a Full Stack Developer and Machine Learning enthusiast currently pursuing my MCA at Integral University in Lucknow. I specialize in MERN Stack, Python, and Data Science."
+    "keywords": ["who are you", "about you", "introduce yourself"],
+    "answer": "Hi! I'm Mohd Faizan, a Software Developer, Full Stack Developer (MERN Stack), and AI/ML enthusiast based in Lucknow, India. I completed my BCA in 2026 with a 9.4 CGPA and am currently in my MCA 1st Year at Integral University."
   },
   {
     "keywords": ["skills", "tech stack", "technologies", "what do you know"],
-    "answer": "I have expertise in both Frontend and Backend development. My core skills include React, JavaScript, Node.js, Python, FastAPI, MongoDB, and SQL. I also work with AI/ML technologies like Pandas, Scikit-Learn, and RAG systems."
+    "answer": "Mohd Faizan specializes in both Frontend and Backend development. His core skills include React, JavaScript, Tailwind CSS, Framer Motion, Node.js, Express.js, Python, FastAPI, MongoDB, and SQL, along with AI/ML technologies like Scikit-Learn, Pandas/NumPy, LLMs, and RAG systems."
   },
   {
     "keywords": ["projects", "what have you built", "work", "portfolio"],
-    "answer": "I've built several exciting projects! Some highlights include a Netflix Clone with an ML recommendation engine, a Full Stack donation platform (The Power of One), an AI-powered Email Classification System, and a Gym Management System in C++."
+    "answer": "Mohd Faizan has built several impactful full-stack and AI/ML projects, including Campus Quest (university exam & management platform), Pinglix (uptime monitoring tool), Furniture Marketplace, British Academy, Nek Kam Foundation, Netflix Clone with AI Recommendations, AI Book Recommendation System, Crop Disease Detection, and Customer Segmentation Analysis."
   },
   {
-    "keywords": ["education", "university", "college", "degree"],
-    "answer": "I am currently pursuing a Bachelor of Computer Applications (MCA) at Integral University in Lucknow, where I have achieved an outstanding CGPA of 9.5."
+    "keywords": ["education", "university", "college", "degree", "bca", "mca", "cgpa"],
+    "answer": "Mohd Faizan completed his Bachelor of Computer Applications (BCA) in 2026 with a 9.4 CGPA at Integral University, Lucknow, and is currently pursuing his Master of Computer Applications (MCA) 1st Year at Integral University."
   },
   {
     "keywords": ["contact", "hire", "email", "phone", "reach"],
-    "answer": "You can reach me via email at umohdfaizan@gmail.com, or call me at +91 8810743304. I'm always open to new opportunities!"
+    "answer": "You can reach Mohd Faizan via email at umohdfaizan@gmail.com, or call him at +91 8810743304. You can also connect on GitHub (github.com/mrfaizan07) or LinkedIn."
   },
   {
-    "keywords": ["experience", "internship", "job"],
-    "answer": "I completed an Analytics Virtual Internship at Forage (Deloitte), and have undergone comprehensive Data Science training from Oracle, Internshala, and IBM."
+    "keywords": ["experience", "internship", "job", "work history", "career"],
+    "answer": "Mohd Faizan is currently working as a Software Developer at Integral University, Lucknow (2026–Ongoing), building full-stack projects and managing large datasets. Previously, he completed a Frontend Developer virtual internship at Weproztech (2026), Python for Data Science training with IBM (2025), and an Analytics Virtual Internship at Forage (Deloitte)."
   },
   {
     "keywords": ["services", "what do you offer", "freelance"],
-    "answer": "I offer Full Stack Web Development, AI & LLM integration, Data Analysis, and Custom Software Solutions. If you have an idea, let's build it!"
+    "answer": "Mohd Faizan offers Full Stack Web Development (MERN), modern React websites, AI & LLM/RAG integration, Machine Learning solutions, Data Analysis, and custom software development."
   }
 ]

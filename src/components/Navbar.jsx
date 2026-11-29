@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
 
 const navLinks = [
@@ -21,78 +21,119 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
     }
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [location.pathname])
+
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-4 glass-card border-x-0 border-t-0 rounded-none' : 'py-6 bg-transparent'
+        isScrolled
+          ? 'py-3 bg-dark-bg/85 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.75)]'
+          : 'py-4 sm:py-5 bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-bold font-heading text-white tracking-wider">
-          MOHD FAIZAN<span className="text-brand-primary">.</span>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="text-lg sm:text-xl md:text-2xl font-bold font-heading text-white tracking-wider group flex items-center gap-0.5 shrink-0"
+        >
+          <span>MOHD FAIZAN</span>
+          <span className="text-brand-primary transition-transform duration-300 group-hover:scale-125 inline-block">.</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-1 bg-white/[0.04] border border-white/[0.09] rounded-full px-2 py-1.5 backdrop-blur-md"
+        >
           {navLinks.map((link) => {
             const isActive = location.pathname === link.path
             return (
-              <Link 
-                key={link.name} 
+              <Link
+                key={link.name}
                 to={link.path}
-                className="relative text-sm font-medium text-text-muted hover:text-white transition-colors"
+                className={`relative px-3.5 lg:px-4 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 ${
+                  isActive ? 'text-white' : 'text-text-muted hover:text-white'
+                }`}
               >
-                {link.name}
                 {isActive && (
-                  <motion.div 
-                    layoutId="navbar-underline"
-                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-brand-primary"
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-white/12 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
                   />
                 )}
+                <span className="relative z-10">{link.name}</span>
               </Link>
             )
           })}
-          <Link 
-            to="/contact" 
-            className="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white text-sm font-medium transition-all hover:scale-105"
+        </nav>
+
+        <div className="hidden md:flex items-center shrink-0">
+          <Link
+            to="/contact"
+            className="btn-premium px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-primary/20 to-brand-secondary/20 hover:from-brand-primary/30 hover:to-brand-secondary/30 border border-brand-primary/40 text-white text-sm font-semibold hover:shadow-[0_0_22px_rgba(0,245,255,0.3)]"
           >
             Hire Me
           </Link>
-        </nav>
+        </div>
 
         {/* Mobile Toggle */}
-        <button 
-          className="md:hidden text-white p-2"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        <button
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-white rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
-          {isMobileMenuOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
+          {isMobileMenuOpen ? <HiX size={22} /> : <HiMenuAlt3 size={22} />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
-      {isMobileMenuOpen && (
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="absolute top-full left-0 right-0 glass-card m-4 p-6 flex flex-col space-y-4 md:hidden"
-        >
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              to={link.path}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-4 mt-3 p-4 rounded-2xl bg-surface/95 backdrop-blur-2xl border border-white/10 shadow-2xl flex flex-col gap-1.5 md:hidden"
+          >
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`px-4 py-3 min-h-[44px] flex items-center rounded-xl text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/30'
+                      : 'text-text-muted hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )
+            })}
+            <Link
+              to="/contact"
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`text-lg font-medium ${location.pathname === link.path ? 'text-brand-primary' : 'text-text-muted'}`}
+              className="btn-premium mt-2 px-4 py-3 min-h-[44px] flex items-center justify-center rounded-xl text-center font-semibold bg-gradient-to-r from-brand-primary to-brand-accent text-dark-bg"
             >
-              {link.name}
+              Hire Me
             </Link>
-          ))}
-        </motion.div>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
