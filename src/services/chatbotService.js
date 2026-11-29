@@ -21,10 +21,10 @@ const PORTFOLIO_ALLOW_WORDS = new Set([
 
 const PORTFOLIO_CONTEXT = `
 NAME: Mohd Faizan (also known online as MohdFaizan07, mrfaizan07, faizan061, Faizan Developer)
-ROLE: CEO of Recursor Technology (recursor.in), Founder of ByteSoft (bytesoft.in), Software Developer, Full Stack Developer (MERN Stack), and AI/ML Enthusiast
+ROLE: CEO of Recursor Technology (recursor.in), Software Developer, Full Stack Developer (MERN Stack), and AI/ML Enthusiast
 VENTURES & LEADERSHIP:
-- CEO & Founder — Recursor Technology (https://recursor.in): Leading software engineering, full-stack web applications, and AI/ML solutions after transitioning from ByteSoft.
-- Founder — ByteSoft (https://bytesoft.in): Previously founded and led ByteSoft before transitioning to Recursor Technology.
+- CEO— Recursor Technology (https://recursor.in): Leading software engineering, full-stack web applications, and AI/ML solutions after transitioning from ByteSoft.
+- CEO — ByteSoft (https://bytesoft.in): Previously founded and led ByteSoft before transitioning to Recursor Technology.
 LOCATION: Lucknow, Uttar Pradesh, India (connected with Integral University, Lucknow; also serving Sitapur and Biswan)
 EDUCATION:
 - Master of Computer Applications (MCA) — Currently in 1st Year at Integral University, Lucknow (focusing on Advanced Data Structures, Algorithms, AI, and Software Engineering)
