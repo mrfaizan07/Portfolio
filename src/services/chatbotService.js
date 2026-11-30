@@ -35,7 +35,7 @@ EXPERIENCE:
 - Python for Data Science — IBM (2025): Specialized training in Python programming for data science and analysis.
 - Analytics Virtual Internship — Forage (Deloitte).
 SKILLS:
-${skillsData.map(cat => `- ${cat.category}: ${cat.skills.map(s => `${s.name} (${s.level}%)`).join(', ')}`).join('\n')}
+${skillsData.map(cat => `- ${cat.category}: ${cat.skills.map(s => s.name).join(', ')}`).join('\n')}
 PROJECTS:
 ${projectsData.map(p => `- ${p.title} [${Array.isArray(p.category) ? p.category.join(', ') : p.category}]: ${p.description} (Tech: ${p.tech.join(', ')}${p.demo ? `; Live: ${p.demo}` : ''}${p.github ? `; GitHub: ${p.github}` : ''})`).join('\n')}
 CERTIFICATES:
