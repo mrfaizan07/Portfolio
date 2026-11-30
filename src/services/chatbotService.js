@@ -20,11 +20,10 @@ const PORTFOLIO_ALLOW_WORDS = new Set([
 ])
 
 const PORTFOLIO_CONTEXT = `
-NAME: Mohd Faizan (also known online as MohdFaizan07, mrfaizan07, faizan061, Faizan Developer)
-ROLE: CEO of Recursor Technology (recursor.in), Software Developer, Full Stack Developer (MERN Stack), and AI/ML Enthusiast
-VENTURES & LEADERSHIP:
-- CEO— Recursor Technology (https://recursor.in): Leading software engineering, full-stack web applications, and AI/ML solutions after transitioning from ByteSoft.
-- CEO — ByteSoft (https://bytesoft.in): Previously founded and led ByteSoft before transitioning to Recursor Technology.
+NAME: Mohd Faizan
+ROLE: CEO of Recursor Technology (formerly ByteSoft), Software Developer, Full Stack Developer (MERN Stack), and AI/ML Enthusiast
+LEADERSHIP:
+- CEO — Recursor Technology (https://recursor.in), formerly named ByteSoft (https://bytesoft.in). ByteSoft is the previous company name and currently active domain; Recursor Technology is the new company name (rebranding due to trademark availability, with recursor.in becoming the primary domain). Note: Mohd Faizan is the CEO (not Founder).
 LOCATION: Lucknow, Uttar Pradesh, India (connected with Integral University, Lucknow; also serving Sitapur and Biswan)
 EDUCATION:
 - Master of Computer Applications (MCA) — Currently in 1st Year at Integral University, Lucknow (focusing on Advanced Data Structures, Algorithms, AI, and Software Engineering)
@@ -310,7 +309,7 @@ const getLocalFallbackAnswer = (query) => {
   // Fuzzy / typo fallback matching (e.g. "certificat", "projcts", "skils", "experince")
   const fuzzyTopic = detectFuzzyTopic(lower)
   if (fuzzyTopic === 'recursor') {
-    return "Mohd Faizan is the CEO of Recursor Technology (recursor.in). He previously founded ByteSoft (bytesoft.in) before transitioning his software and AI solutions venture to Recursor Technology."
+    return "Mohd Faizan is the CEO of Recursor Technology (recursor.in), formerly known as ByteSoft (bytesoft.in). ByteSoft is the previous company name and currently active domain, while Recursor Technology is the new brand name."
   }
   if (fuzzyTopic === 'experience') {
     return "Mohd Faizan is currently working as a Software Developer at Integral University, Lucknow (2026–Ongoing), building full-stack projects and managing large datasets. Previously, he completed a Frontend Developer internship at Weproztech (2026), Python for Data Science training with IBM (2025), and an Analytics Virtual Internship at Forage (Deloitte)."

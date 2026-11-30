@@ -34,38 +34,6 @@ const TypewriterText = ({ text }) => {
 const Home = () => {
   const [visitors, setVisitors] = useState(1342) // Simulated visitor counter
 
-  const profilePageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    name: 'Mohd Faizan Portfolio',
-    url: 'https://mohd-faizan-phpq.onrender.com',
-    mainEntity: {
-      '@type': 'Person',
-      name: 'Mohd Faizan',
-      alternateName: [
-        'Mohd Faizan Developer',
-        'Mohd Faizan Portfolio',
-        'MohdFaizan07',
-        'faizan061',
-        'mrfaizan123',
-        'mohd faizan dev',
-        'Faizan07',
-        'mrfaizan07',
-        'Integral University Developer',
-        'Sitapur Software Developer',
-        'Biswan Software Developer',
-      ],
-      jobTitle: 'Full Stack Developer and AI/ML Developer',
-      description:
-        'Full Stack Developer and Machine Learning enthusiast building React, MERN stack, Python, and AI-powered web applications from Lucknow, Sitapur, and Biswan, Uttar Pradesh, India.',
-      image: 'https://mohd-faizan-phpq.onrender.com/profile.jpg',
-      sameAs: [
-        'https://github.com/mrfaizan07',
-        'https://www.linkedin.com/in/mohd-faizan-05a435309/',
-      ],
-    },
-  }
-
   useEffect(() => {
     const interval = setInterval(() => {
       if (Math.random() > 0.7) {
@@ -77,12 +45,11 @@ const Home = () => {
 
   return (
     <>
-      <SEO
-        title="Mohd Faizan Portfolio | Software Developer, Full Stack Developer and AI/ML Engineer"
-        description="Official portfolio of Mohd Faizan, a software developer and full stack developer connected with Integral University. Explore MERN, React, Python, AI/ML projects from Lucknow, Sitapur and Biswan."
-        keywords="Mohd Faizan, Mohd Faizan Portfolio, Mohd Faizan Developer, MohdFaizan07, Faizan07, mrfaizan07, faizan061, mrfaizan123, mohd faizan dev, Mohd Faizan Software Developer, software developer, Integral University developer, Integral University software developer, Sitapur software developer, Biswan software developer, Full Stack Developer, React Developer, MERN Stack Developer, AI ML Developer"
+      <SEO 
+        title="Mohd Faizan | CEO of Recursor Technology & Software Developer"
+        description="Mohd Faizan is the CEO of Recursor Technology (formerly ByteSoft) and a Full Stack MERN & AI/ML Software Developer based in Lucknow, India. Explore his portfolio, GitHub, and LinkedIn."
+        keywords="Mohd Faizan, Mohd Faizan CEO, CEO of Recursor Technology, CEO of ByteSoft, Recursor Technology, ByteSoft, Mohd Faizan Portfolio, Mohd Faizan GitHub, Mohd Faizan LinkedIn, Full Stack Developer, MERN Stack Developer, AI ML Developer, Integral University"
         path="/"
-        schema={[profilePageSchema]}
       />
 
       <div className="relative flex flex-col items-center overflow-hidden">

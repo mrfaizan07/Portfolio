@@ -91,7 +91,7 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="p-3 rounded-xl bg-white/[0.04] hover:bg-brand-primary/10 border border-white/10 hover:border-brand-primary/40 transition-colors"
                 >
-                  <span className="block text-[11px] uppercase tracking-wider text-brand-primary font-semibold">CEO &amp; Founder</span>
+                  <span className="block text-[11px] uppercase tracking-wider text-brand-primary font-semibold">CEO</span>
                   <span className="text-sm font-medium text-white">Recursor Technology (recursor.in)</span>
                 </a>
                 <a
@@ -100,7 +100,7 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="p-3 rounded-xl bg-white/[0.04] hover:bg-brand-secondary/10 border border-white/10 hover:border-brand-secondary/40 transition-colors"
                 >
-                  <span className="block text-[11px] uppercase tracking-wider text-brand-secondary font-semibold">Previous Venture</span>
+                  <span className="block text-[11px] uppercase tracking-wider text-brand-secondary font-semibold">CEO (Formerly)</span>
                   <span className="text-sm font-medium text-white">ByteSoft (bytesoft.in)</span>
                 </a>
               </div>

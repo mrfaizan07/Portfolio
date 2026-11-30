@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
 const SITE = {
-  name: 'Mohd Faizan Portfolio',
+  name: 'Mohd Faizan',
   owner: 'Mohd Faizan',
   url: 'https://mohd-faizan-phpq.onrender.com',
   image: 'https://mohd-faizan-phpq.onrender.com/profile.jpg',
@@ -9,11 +9,14 @@ const SITE = {
   twitterHandle: '@mrfaizan061',
   email: 'mailto:umohdfaizan@gmail.com',
   phone: '+918810743304',
-  location: 'Lucknow, Sitapur, Biswan, Uttar Pradesh, India',
+  github: 'https://github.com/mrfaizan07',
+  linkedin: 'https://www.linkedin.com/in/mohd-faizan-05a435309/',
+  recursorUrl: 'https://recursor.in',
+  bytesoftUrl: 'https://bytesoft.in',
   defaultDescription:
-    'Mohd Faizan (Faizan Developer) — CEO of Recursor Technology (recursor.in) and Founder of ByteSoft (bytesoft.in). Software Developer, Full Stack MERN & AI/ML Engineer from Integral University, Lucknow.',
+    'Mohd Faizan is the CEO of Recursor Technology (formerly ByteSoft) and a Full Stack MERN & AI/ML Software Developer based in Lucknow, India. Explore his portfolio, GitHub, LinkedIn, and software engineering work.',
   defaultKeywords:
-    'Mohd Faizan, Faizan Developer, Mohd Faizan Developer, Mohd Faizan Portfolio, Mohd Faizan CEO Recursor Technology, CEO of Recursor Technology, CEO of ByteSoft, Recursor Technology, recursor.in, ByteSoft, bytesoft.in, Mohd Faizan GitHub, Mohd Faizan LinkedIn, MohdFaizan07, Faizan07, mrfaizan07, faizan061, mrfaizan123, mohd faizan dev, Software Developer Mohd Faizan, Integral University Developer, Sitapur Software Developer, Biswan Software Developer, Full Stack Developer, MERN Stack Developer, React Developer, Python Developer, AI ML Developer, Mohd Faizan Integral University, faizan portfolio, faizan061 developer, MohdFaizan061, mrfaizan061',
+    'Mohd Faizan, Mohd Faizan CEO, CEO of Recursor Technology, CEO of ByteSoft, Recursor Technology, ByteSoft, Mohd Faizan Software Developer, Mohd Faizan Portfolio, Mohd Faizan GitHub, Mohd Faizan LinkedIn, Full Stack Developer, MERN Stack Developer, AI ML Developer, Integral University, Lucknow',
 }
 
 const normalizePath = (path) => {
@@ -32,52 +35,35 @@ const SEO = ({
   noindex = false,
   publishedTime,
   modifiedTime,
-  articleAuthor,
   articleSection,
   tags = [],
-  isArticle = false, // Added default value
-  isBlogPost = false, // Added default value
+  isArticle = false,
+  isBlogPost = false,
 }) => {
   const pagePath = normalizePath(path)
   const canonicalUrl = `${SITE.url}${pagePath === '/' ? '' : pagePath}`
   const fullTitle = title.includes(SITE.owner) ? title : `${title} | ${SITE.owner}`
 
-  // ============================================================
-  // 1. PERSON SCHEMA (Primary - Rich Snippets)
-  // ============================================================
+  const personId = `${SITE.url}/#person`
+  const websiteId = `${SITE.url}/#website`
+  const orgId = `${SITE.recursorUrl}/#organization`
+
+  // 1. Unified Person Entity
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personId,
     name: SITE.owner,
-    alternateName: [
-      'Mohd Faizan Portfolio',
-      'MohdFaizan07',
-      'faizan061',
-      'mrfaizan123',
-      'mohd faizan dev',
-      'Faizan07',
-      'mrfaizan07',
-      'Faizan Software Developer',
-      'Faizan Developer',
-      'Faizan061 portfolio',
-      'Mohd faizan061 portfolio',
-      'Mohd Faizan Integral University',
-      'Faizan Integral University',
-      'Mohd Faizan Developer',
-      'Mohd Faizan Software Developer',
-      'MohdFaizan061',
-      'mrfaizan061',
-      'Integral University Developer',
-      'Sitapur Software Developer',
-      'Biswan Software Developer',
-      'CEO of Recursor Technology',
-      'CEO of ByteSoft',
-      'Mohd Faizan Recursor Technology',
-      'Mohd Faizan ByteSoft',
-    ],
+    alternateName: ['Faizan Developer', 'MohdFaizan07', 'mrfaizan07'],
     url: SITE.url,
-    image: image,
-    jobTitle: 'CEO of Recursor Technology | Software Developer and Full Stack Developer',
+    mainEntityOfPage: SITE.url,
+    image: {
+      '@type': 'ImageObject',
+      url: image,
+      contentUrl: image,
+      caption: 'Mohd Faizan - CEO of Recursor Technology and Software Developer',
+    },
+    jobTitle: 'CEO of Recursor Technology (formerly ByteSoft) & Full Stack Software Developer',
     description: SITE.defaultDescription,
     email: SITE.email,
     telephone: SITE.phone,
@@ -87,138 +73,105 @@ const SEO = ({
       addressRegion: 'Uttar Pradesh',
       addressCountry: 'India',
     },
-    homeLocation: [
-      {
-        '@type': 'Place',
-        name: 'Lucknow, Uttar Pradesh, India',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Lucknow',
-          addressRegion: 'Uttar Pradesh',
-          addressCountry: 'India',
-        },
-      },
-      {
-        '@type': 'Place',
-        name: 'Sitapur, Uttar Pradesh, India',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Sitapur',
-          addressRegion: 'Uttar Pradesh',
-          addressCountry: 'India',
-        },
-      },
-      {
-        '@type': 'Place',
-        name: 'Biswan, Sitapur, Uttar Pradesh, India',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Biswan',
-          addressRegion: 'Uttar Pradesh',
-          addressCountry: 'India',
-        },
-      },
-    ],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Recursor Technology',
-      url: 'https://recursor.in',
-    },
-    affiliation: [
-      {
-        '@type': 'Organization',
-        name: 'Recursor Technology',
-        url: 'https://recursor.in',
-      },
-      {
-        '@type': 'Organization',
-        name: 'ByteSoft',
-        url: 'https://bytesoft.in',
-      },
-    ],
+    worksFor: { '@id': orgId },
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Integral University',
-      location: {
-        '@type': 'Place',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Lucknow',
-          addressRegion: 'Uttar Pradesh',
-          addressCountry: 'India',
-        },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lucknow',
+        addressRegion: 'Uttar Pradesh',
+        addressCountry: 'India',
       },
     },
     knowsAbout: [
       'Software Development',
-      'Full Stack Development',
-      'React',
+      'Full Stack Web Development',
       'MERN Stack',
+      'React',
+      'Node.js',
       'Python',
       'Machine Learning',
       'Artificial Intelligence',
-      'Web Development',
-      'JavaScript',
-      'Node.js',
-      'Express.js',
-      'MongoDB',
       'REST APIs',
-      'Integral University',
-      'Sitapur',
-      'Biswan',
+      'MongoDB',
     ],
     sameAs: [
-      'https://github.com/mrfaizan07',
-      'https://www.linkedin.com/in/mohd-faizan-05a435309/',
-      'https://recursor.in',
-      'https://bytesoft.in',
+      SITE.url,
+      SITE.github,
+      SITE.linkedin,
+      SITE.recursorUrl,
+      SITE.bytesoftUrl,
     ],
     nationality: {
       '@type': 'Country',
       name: 'India',
     },
-    birthPlace: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Sitapur',
-        addressRegion: 'Uttar Pradesh',
-        addressCountry: 'India',
-      },
-    },
   }
 
-  // ============================================================
-  // 2. WEBSITE SCHEMA
-  // ============================================================
+  // 2. Unified Organization Entity (Recursor Technology / formerly ByteSoft)
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: 'Recursor Technology',
+    alternateName: 'ByteSoft',
+    url: SITE.recursorUrl,
+    description:
+      'Recursor Technology (formerly ByteSoft) is a software engineering, full-stack web, and AI/ML solutions company led by CEO Mohd Faizan.',
+    employee: {
+      '@id': personId,
+    },
+    email: SITE.email,
+    telephone: SITE.phone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lucknow',
+      addressRegion: 'Uttar Pradesh',
+      addressCountry: 'India',
+    },
+    sameAs: [
+      SITE.recursorUrl,
+      SITE.bytesoftUrl,
+      SITE.url,
+      SITE.github,
+      SITE.linkedin,
+    ],
+  }
+
+  // 3. WebSite Entity
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId,
     name: SITE.name,
+    alternateName: 'Mohd Faizan Portfolio',
     url: SITE.url,
     description: SITE.defaultDescription,
     inLanguage: 'en-IN',
-    publisher: {
-      '@type': 'Person',
-      name: SITE.owner,
-      url: SITE.url,
-    },
-    author: {
-      '@type': 'Person',
-      name: SITE.owner,
-    },
-    copyrightHolder: {
-      '@type': 'Person',
-      name: SITE.owner,
-    },
-    copyrightYear: new Date().getFullYear(),
+    publisher: { '@id': personId },
+    author: { '@id': personId },
     isAccessibleForFree: true,
-    keywords: SITE.defaultKeywords,
   }
 
-  // ============================================================
-  // 3. BREADCRUMB SCHEMA (For rich breadcrumbs in search)
-  // ============================================================
+  // 4. ProfilePage Entity
+  const profilePageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: fullTitle,
+    description: description,
+    url: canonicalUrl,
+    isPartOf: { '@id': websiteId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: image,
+      contentUrl: image,
+      caption: 'Mohd Faizan - CEO of Recursor Technology and Software Developer',
+    },
+    mainEntity: { '@id': personId },
+  }
+
+  // 5. BreadcrumbList
   const breadcrumbItems = [
     {
       '@type': 'ListItem',
@@ -244,84 +197,17 @@ const SEO = ({
     itemListElement: breadcrumbItems,
   }
 
-  // ============================================================
-  // 4. ORGANIZATION SCHEMAS (Recursor Technology & ByteSoft)
-  // ============================================================
-  const recursorSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Recursor Technology',
-    url: 'https://recursor.in',
-    description:
-      'Recursor Technology is a software engineering, full-stack web, and AI/ML solutions company led by CEO Mohd Faizan (transitioned from ByteSoft).',
-    founder: {
-      '@type': 'Person',
-      name: SITE.owner,
-      url: SITE.url,
-    },
-    employee: {
-      '@type': 'Person',
-      name: SITE.owner,
-      jobTitle: 'Chief Executive Officer (CEO)',
-      url: SITE.url,
-    },
-    email: SITE.email,
-    telephone: SITE.phone,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Lucknow',
-      addressRegion: 'Uttar Pradesh',
-      addressCountry: 'India',
-    },
-    sameAs: [
-      'https://recursor.in',
-      'https://bytesoft.in',
-      'https://github.com/mrfaizan07',
-      'https://www.linkedin.com/in/mohd-faizan-05a435309/',
-    ],
-  }
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'ByteSoft',
-    url: 'https://bytesoft.in',
-    description:
-      'ByteSoft is a software development venture founded by Mohd Faizan before transitioning to Recursor Technology (recursor.in).',
-    founder: {
-      '@type': 'Person',
-      name: SITE.owner,
-      url: SITE.url,
-    },
-    email: SITE.email,
-    telephone: SITE.phone,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Lucknow',
-      addressRegion: 'Uttar Pradesh',
-      addressCountry: 'India',
-    },
-    sameAs: [
-      'https://bytesoft.in',
-      'https://recursor.in',
-      'https://github.com/mrfaizan07',
-      'https://www.linkedin.com/in/mohd-faizan-05a435309/',
-    ],
-  }
-
-  // ============================================================
-  // 4B. FAQ SCHEMA (Rich Search Results for Name, CEO & Links)
-  // ============================================================
+  // 6. FAQPage (Helps Google AI Overviews summarize About + Portfolio, LinkedIn & GitHub)
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Who is Mohd Faizan (Faizan Developer)?',
+        name: 'Who is Mohd Faizan?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Mohd Faizan is a Software Developer, Full Stack MERN Developer, AI/ML Engineer, and CEO of Recursor Technology (recursor.in), previously Founder of ByteSoft (bytesoft.in). He completed his BCA in 2026 with a 9.4 CGPA and is pursuing his MCA 1st Year at Integral University, Lucknow.',
+          text: `Mohd Faizan is the CEO of Recursor Technology (formerly ByteSoft) and a Full Stack MERN & AI/ML Software Developer based in Lucknow, India. He completed his BCA in 2026 with a 9.4 CGPA and is currently pursuing his MCA 1st Year at Integral University. Official links — Portfolio: ${SITE.url}, LinkedIn: ${SITE.linkedin}, GitHub: ${SITE.github}.`,
         },
       },
       {
@@ -329,23 +215,20 @@ const SEO = ({
         name: 'Who is the CEO of Recursor Technology and ByteSoft?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Mohd Faizan is the CEO of Recursor Technology (recursor.in) and previously founded ByteSoft (bytesoft.in) before transitioning to Recursor Technology.',
+          text: `Mohd Faizan is the CEO of Recursor Technology (${SITE.recursorUrl}), formerly known as ByteSoft (${SITE.bytesoftUrl}).`,
         },
       },
       {
         '@type': 'Question',
-        name: "Where are Mohd Faizan's GitHub and LinkedIn profiles?",
+        name: "Where can I find Mohd Faizan's portfolio, LinkedIn, and GitHub?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can find Mohd Faizan on GitHub at https://github.com/mrfaizan07 and on LinkedIn at https://www.linkedin.com/in/mohd-faizan-05a435309/.',
+          text: `Mohd Faizan's official profiles are: Portfolio (${SITE.url}), LinkedIn (${SITE.linkedin}), and GitHub (${SITE.github}).`,
         },
       },
     ],
   }
 
-  // ============================================================
-  // 5. ARTICLE SCHEMA (If type is article or blogpost)
-  // ============================================================
   const articleSchema =
     isArticle || isBlogPost
       ? {
@@ -354,16 +237,8 @@ const SEO = ({
           headline: fullTitle,
           description: description,
           image: image,
-          author: {
-            '@type': 'Person',
-            name: articleAuthor || SITE.owner,
-            url: SITE.url,
-          },
-          publisher: {
-            '@type': 'Person',
-            name: SITE.owner,
-            url: SITE.url,
-          },
+          author: { '@id': personId },
+          publisher: { '@id': personId },
           datePublished: publishedTime || new Date().toISOString(),
           dateModified: modifiedTime || new Date().toISOString(),
           articleSection: articleSection || 'Software Development',
@@ -376,63 +251,19 @@ const SEO = ({
         }
       : null
 
-  // ============================================================
-  // 6. PROFILE PAGE SCHEMA (For Google Knowledge Panel)
-  // ============================================================
-  const profilePageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    name: fullTitle,
-    description: description,
-    url: canonicalUrl,
-    mainEntity: {
-      '@type': 'Person',
-      name: SITE.owner,
-      alternateName: [
-        'Faizan061',
-        'MohdFaizan061',
-        'mrfaizan061',
-        'Mohd Faizan Developer',
-      ],
-      url: SITE.url,
-      image: image,
-      jobTitle: 'Software Developer and Full Stack Developer',
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Integral University',
-      },
-      knowsAbout: [
-        'Software Development',
-        'Full Stack Development',
-        'MERN Stack',
-        'React',
-        'Python',
-        'AI/ML',
-      ],
-    },
-  }
-
-  // ============================================================
-  // Combine all schemas
-  // ============================================================
   const allSchemas = [
     personSchema,
-    websiteSchema,
-    breadcrumbSchema,
-    recursorSchema,
     organizationSchema,
-    faqSchema,
+    websiteSchema,
     profilePageSchema,
+    breadcrumbSchema,
+    faqSchema,
     ...(articleSchema ? [articleSchema] : []),
     ...schema,
   ]
 
-  // ============================================================
-  // Render
-  // ============================================================
   return (
     <Helmet>
-      {/* -------- PRIMARY SEO -------- */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
@@ -442,7 +273,7 @@ const SEO = ({
         content={
           noindex
             ? 'noindex, nofollow'
-            : 'index, follow, max-snippet:150, max-image-preview:large'
+            : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
         }
       />
       <meta
@@ -450,23 +281,14 @@ const SEO = ({
         content={
           noindex
             ? 'noindex, nofollow'
-            : 'index, follow, max-snippet:150, max-image-preview:large'
+            : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
         }
       />
 
-      {/* -------- CANONICAL & HREFLANG -------- */}
       <link rel="canonical" href={canonicalUrl} />
       <link rel="alternate" hreflang="en-in" href={canonicalUrl} />
       <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-      {/* -------- FAVICON & THEME -------- */}
-      <link rel="icon" type="image/svg+xml" href={SITE.favicon} />
-      <link rel="apple-touch-icon" href={SITE.favicon} />
-      <link rel="shortcut icon" href={SITE.favicon} type="image/svg+xml" />
-      <meta name="theme-color" content="#050816" />
-      <meta name="msapplication-TileColor" content="#050816" />
-
-      {/* -------- OPEN GRAPH / FACEBOOK -------- */}
       <meta property="og:type" content={isArticle ? 'article' : type} />
       <meta property="og:site_name" content={SITE.name} />
       <meta property="og:url" content={canonicalUrl} />
@@ -474,7 +296,7 @@ const SEO = ({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
       <meta property="og:image:secure_url" content={image} />
-      <meta property="og:image:alt" content={`${SITE.owner} portfolio preview`} />
+      <meta property="og:image:alt" content="Mohd Faizan - CEO of Recursor Technology and Software Developer" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:locale" content="en_IN" />
@@ -485,7 +307,6 @@ const SEO = ({
         <meta key={index} property="article:tag" content={tag} />
       ))}
 
-      {/* -------- TWITTER CARDS -------- */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content={SITE.twitterHandle} />
       <meta name="twitter:creator" content={SITE.twitterHandle} />
@@ -493,25 +314,8 @@ const SEO = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      <meta name="twitter:image:alt" content={`${SITE.owner} portfolio preview`} />
+      <meta name="twitter:image:alt" content="Mohd Faizan - CEO of Recursor Technology and Software Developer" />
 
-      {/* -------- PWA / MOBILE -------- */}
-      <meta name="mobile-web-app-capable" content="yes" />
-      <meta name="apple-mobile-web-app-capable" content="yes" />
-      <meta name="apple-mobile-web-app-title" content={SITE.owner} />
-      <meta name="application-name" content={SITE.name} />
-
-      {/* -------- PERFORMANCE HINTS -------- */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="dns-prefetch" href="https://github.com" />
-      <link rel="dns-prefetch" href="https://linkedin.com" />
-
-      {/* -------- SECURITY -------- */}
-      <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-
-      {/* -------- STRUCTURED DATA (JSON-LD) -------- */}
       {allSchemas.map((schemaItem, index) => (
         <script key={index} type="application/ld+json">
           {JSON.stringify(schemaItem)}
