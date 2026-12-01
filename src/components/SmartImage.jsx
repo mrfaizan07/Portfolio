@@ -8,20 +8,24 @@ const SmartImage = ({
   fallbackNode = null,
   eager = false,
 }) => {
-  const [status, setStatus] = useState('loading') // 'loading' | 'loaded' | 'error'
+  const [status, setStatus] = useState(eager ? 'loaded' : 'loading')
   const imgRef = useRef(null)
 
   useEffect(() => {
+    if (eager) {
+      setStatus('loaded')
+      return
+    }
     setStatus('loading')
     const img = imgRef.current
     if (img && img.complete) {
       setStatus(img.naturalWidth > 0 ? 'loaded' : 'error')
     }
-  }, [src])
+  }, [src, eager])
 
   return (
     <>
-      {status === 'loading' && (
+      {!eager && status === 'loading' && (
         <div className="absolute inset-0 skeleton-shimmer z-0" aria-hidden="true" />
       )}
 
@@ -32,11 +36,11 @@ const SmartImage = ({
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : 'auto'}
-          decoding="async"
+          decoding={eager ? 'sync' : 'async'}
           onLoad={() => setStatus('loaded')}
           onError={() => setStatus('error')}
           className={`${className} transition-opacity duration-300 ${
-            status === 'loaded' ? 'opacity-100' : 'opacity-0'
+            eager || status === 'loaded' ? 'opacity-100' : 'opacity-0'
           }`}
         />
       ) : (
